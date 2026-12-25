@@ -3020,130 +3020,260 @@ $$('mrPdf').onclick=async()=>{if(!cur||cur.d.pending)return;try{const jpg=cur.c.
 #accBtn{display:none;white-space:nowrap;border:2px solid #fff;border-radius:999px;background:#d4a017;color:#fff;font-weight:800;font-size:.9rem;padding:.3rem .9rem;cursor:pointer;box-shadow:0 3px 8px #0005}
 html.isAdm #accBtn{display:block}
 @media(max-width:1023px){.acc-wrap{gap:3px;margin-right:.35rem}.acc-wrap .msgr-open{margin-right:0!important}#accBtn{font-size:.62rem;padding:.1rem .4rem;border-width:1px}}
-#accPanel{position:fixed;inset:0;z-index:9000;background:#fefce8;overflow-y:auto;color:#1f2937}
+#accPanel{position:fixed;inset:0;z-index:9000;background:#eef2ee;overflow-y:auto;color:#1f2937}
 #accPanel[hidden]{display:none}
-.acc-top{position:sticky;top:0;z-index:2;background:#14532d;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.7rem 1rem}
+.acc-top{position:sticky;top:0;z-index:5;background:#14532d;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.7rem 1rem}
 .acc-top b{font-size:1.25rem}
 .acc-top button{background:#fff;color:#14532d;border-radius:999px;padding:.25rem .9rem;font-weight:700;cursor:pointer}
-.acc-in{max-width:60rem;margin:0 auto;padding:1rem}
-.acc-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem;margin-bottom:1rem}
-.acc-nav button{background:#fff;border:2px solid #166534;color:#14532d;border-radius:12px;padding:.7rem .5rem;font-weight:700;cursor:pointer}
+.acc-in{max-width:72rem;margin:0 auto;padding:.8rem}
+.acc-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem;margin-bottom:.8rem}
+.acc-nav button{background:#fff;border:2px solid #166534;color:#14532d;border-radius:12px;padding:.6rem .5rem;font-weight:700;cursor:pointer}
 .acc-nav button.on{background:#166534;color:#fff}
-.acc-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem;background:#fff;border:1px solid #d4a017;border-radius:12px;padding:.8rem;margin-bottom:1rem}
+.acc-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.6rem;background:#fff;border:1px solid #d4a017;border-radius:12px;padding:.8rem;margin:0 0 .8rem}
 .acc-form label,.acc-filter label{display:flex;flex-direction:column;font-weight:700;font-size:.85rem;color:#14532d}
-#accPanel input,#accPanel select{border:1px solid #9ca3af;border-radius:8px;padding:.45rem;background:#fff;font-weight:400;font-size:1rem}
+#accPanel input,#accPanel select{border:1px solid #9ca3af;border-radius:8px;padding:.45rem;background:#fff;font-weight:400;font-size:1rem;min-width:0}
 .acc-btn{background:#166534;color:#fff;border-radius:8px;padding:.55rem 1rem;font-weight:700;cursor:pointer;align-self:end}
-.acc-filter{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:.8rem}
-.acc-scroll{overflow-x:auto}
-#accPanel table{width:100%;border-collapse:collapse;background:#fff;margin-bottom:1rem}
-#accPanel th,#accPanel td{border:1px solid #d1d5db;padding:.4rem .5rem;text-align:left;vertical-align:top}
-#accPanel th{background:#dcfce7;color:#14532d}
-#accPanel .n{text-align:right;white-space:nowrap}
-#accPanel tr.t td{font-weight:800;background:#fef9c3}
-.acc-del{color:#b91c1c;cursor:pointer;font-weight:700}
+.acc-filter{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end;margin-bottom:.8rem}
+.acc-hint{font-size:.85rem;color:#14532d;margin:0 0 .5rem}
+#accPanel details{background:#fff;border:1px solid #d1d5db;border-radius:10px;padding:.6rem .8rem;margin:.8rem 0}
+#accPanel details summary{cursor:pointer;font-weight:700;color:#14532d}
+.acc-li{display:flex;justify-content:space-between;gap:.5rem;border-top:1px solid #e5e7eb;padding:.35rem 0;font-size:.9rem}
+.acc-del{color:#b91c1c;cursor:pointer;font-weight:700;white-space:nowrap}
 .acc-msg{padding:1rem;background:#fee2e2;border-radius:10px;color:#991b1b}
-@media print{body>*:not(#accPanel){display:none!important}#accPanel{position:static;overflow:visible;background:#fff}.acc-top button,.acc-nav,.acc-form,.acc-filter,.acc-del,.acc-btn{display:none!important}}
+.acc-warn{padding:.6rem .8rem;background:#fef3c7;border-radius:10px;color:#92400e;margin-bottom:.8rem}
+/* বিবরণীর পাতা (নমুনা নকশা) */
+.sh{position:relative;width:820px;margin:0 auto;background:#fff;color:#0d1f12;padding:0 18px 16px;font-family:Kalpurush,"Hind Siliguri","Noto Sans Bengali",sans-serif;line-height:1.35;overflow:hidden;box-shadow:0 3px 14px #0003}
+.sh.wide{width:1100px}
+.sh-head{position:relative;text-align:center;padding:14px 150px 10px;min-height:170px}
+.sh-art{position:absolute;left:-18px;right:-18px;top:0;width:calc(100% + 36px);height:100%}
+.sh-logo{position:absolute;left:4px;top:12px;width:126px}
+.sh-logo img{width:108px;height:108px;border-radius:50%;border:4px solid #157a2e;background:#fff;margin:0 auto;display:block}
+.sh-logo div{position:relative;margin-top:-8px;background:#14601f;color:#fff;font-weight:700;border-radius:10px;font-size:15px;padding:3px 2px 5px}
+.sh-tags{position:absolute;right:0;top:20px;width:140px;color:#fff;font-weight:700;font-size:15px}
+.sh-tags div{background:#c81e1e;border-radius:6px;padding:3px 4px 5px;transform:rotate(-5deg)}
+.sh-tags div+div{background:#178a32;margin:2px 0 0 12px}
+.sh-head h1{position:relative;font-size:35px;font-weight:800;color:#12661f;margin:0;line-height:1.3}
+.sh.wide .sh-head h1{font-size:46px}
+.sh-head p{position:relative;font-size:17px;font-weight:700;margin:0}
+.sh-title{position:relative;display:inline-block;min-width:420px;margin-top:6px;background:#135c22;color:#fff;border-radius:999px;font-size:30px;font-weight:800;padding:3px 30px 8px}
+.sh-sub{position:relative;display:block;font-size:19px;font-weight:700;margin-top:3px}
+.sh-pill{position:relative;display:inline-block;margin-top:5px;background:#dff3d5;border:2px solid #9bcf8a;border-radius:999px;font-size:19px;font-weight:800;color:#0f4d1c;padding:1px 40px 4px}
+.sh table{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:18px;background:#fff}
+.sh th,.sh td{border:1.5px solid #2f7a3a;padding:3px 10px 6px;text-align:left;vertical-align:middle;height:33px;overflow-wrap:anywhere}
+.sh th{font-size:21px;font-weight:800;text-align:center}
+.sh.dark th{background:#146322;color:#fff;border-color:#e5f3e0}
+.sh.light th{background:#cdecc0;color:#0d1f12}
+.sh.light th:first-child{text-align:left}
+.sh .n{text-align:right;white-space:nowrap}
+.sh .c{text-align:center;white-space:nowrap}
+.sh tr.t td{background:#d8f0cc;font-weight:800;font-size:20px}
+.sh tr.t td.l{text-align:center}
+.sh tr.alt td{background:#eef8ea}
+.sh-grand{display:flex;background:#135c22;color:#fff;border-radius:12px;font-size:25px;font-weight:800;margin-bottom:6px}
+.sh-grand span{padding:7px 14px 11px}
+.sh-grand span:first-child{flex:1;text-align:center}
+.sh-grand span+span{border-left:2px solid #fff;width:34%;text-align:right}
+.sh-sign{display:flex;justify-content:space-between;gap:30px;padding:40px 30px 8px;text-align:center;font-weight:700;font-size:17px}
+.sh-sign div{flex:1;border-top:2px dotted #333;padding-top:3px}
+.sh-note{border:2px solid #2f7a3a;background:#eef8ea;border-radius:12px;padding:5px 14px 9px;font-size:15px;margin:6px 40px 0}
+.sh-boxes{display:flex;gap:14px;font-size:14px}
+.sh-boxes>div{flex:1;border:2px solid #146322;border-radius:10px;overflow:hidden}
+.sh-boxes h4{background:#146322;color:#fff;margin:0;padding:4px 10px 8px;font-size:16px;font-weight:800;text-align:center}
+.sh-boxes ul{margin:0;padding:6px 10px 10px;list-style:none}
+.sh-foot{display:flex;align-items:center;gap:12px;margin-top:14px}
+.sh-foot i{flex:1;border-top:4px double #178a32}
+.sh-foot b{background:#135c22;color:#fff;border-radius:999px;font-size:22px;padding:4px 34px 9px;border:3px solid #9bcf8a}
+@media print{body>*:not(#accPanel){display:none!important}#accPanel{position:static;overflow:visible;background:#fff}.acc-top,.acc-nav,.acc-form,.acc-filter,.acc-hint,.acc-warn,#accPanel details{display:none!important}.acc-in{padding:0;max-width:none}.sh{box-shadow:none}.sh,.sh *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <script>
-/* ===== হিসাব বিভাগ (শুধু অ্যাডমিন) — Supabase টেবিল: accounts.sql =====
-   বোতাম কোড দিয়ে যোগ করা হয়, যাতে সাইট-এডিটরের সংরক্ষিত সম্পাদনার ক্রম না বদলায়। */
+/* ===== হিসাব বিভাগ (শুধু অ্যাডমিন) — Supabase: accounts.sql ও accounts-2.sql =====
+   নিশ্চিত করা দান (donations) আপনাআপনি হিসাবে আসে। বোতাম কোড দিয়ে যোগ হয়, যাতে সাইট-এডিটরের ক্রম না বদলায়। */
 (function(){
 const msgr=document.getElementById('msgrBtn');if(!msgr)return;
 const wrap=document.createElement('div');wrap.className='acc-wrap';msgr.before(wrap);wrap.appendChild(msgr);
 const btn=document.createElement('button');btn.type='button';btn.id='accBtn';btn.textContent='হিসাব বিভাগ';wrap.appendChild(btn);
 const panel=document.createElement('div');panel.id='accPanel';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','হিসাব বিভাগ');
-panel.innerHTML='<div class="acc-top"><b>হিসাব বিভাগ</b><span><button type="button" id="accPrint">প্রিন্ট</button> <button type="button" id="accClose">✕ বন্ধ</button></span></div><div class="acc-in"><div class="acc-nav" id="accNav"></div><div id="accBody"></div></div>';
+panel.innerHTML='<div class="acc-top"><b>হিসাব বিভাগ</b><span><button type="button" id="accImg">ছবি</button> <button type="button" id="accPdf">PDF</button> <button type="button" id="accPrint">প্রিন্ট</button> <button type="button" id="accClose">✕ বন্ধ</button></span></div><div class="acc-in"><div class="acc-nav" id="accNav"></div><div id="accBody"></div></div>';
 document.body.appendChild(panel);
 const $=id=>document.getElementById(id);
-const CASH=['নগদ তহবিল','ব্যাংক হিসাব','বিকাশ হিসাব'];
-const BASE={asset:[...CASH,'আসবাবপত্র ও সরঞ্জাম','বই ও লাইব্রেরি সম্পদ','অগ্রিম প্রদান'],
- liability:['ঋণ (করজে হাসানা)','বকেয়া দায়'],fund:['প্রারম্ভিক তহবিল'],
- income:['সদস্য এয়ানত','সাধারণ দান','সদকাহ','যাকাত','ভর্তি ফি','অন্যান্য আয়'],
- expense:['অফিস ভাড়া','মানবিক সহায়তা','শিক্ষা কার্যক্রম','দাওয়াহ ও অনুষ্ঠান','প্রকাশনা ও মুদ্রণ','যাতায়াত','আপ্যায়ন','বিদ্যুৎ ও ইন্টারনেট','অন্যান্য ব্যয়']};
+const CASH=['নগদ হিসাব','ব্যাংক হিসাব','বিকাশ হিসাব'];
+const BASE={asset:[...CASH,'অনুদান প্রাপ্য','মোজুদ সামগ্রী','আসবাবপত্র','অন্যান্য সম্পদ','বই ও লাইব্রেরি সম্পদ','অগ্রিম প্রদান'],
+ liability:['প্রদেয় অর্থ','অন্যান্য প্রদেয়','ঋণ (করজে হাসানা)'],
+ fund:['সাধারণ তহবিল','বিশেষ তহবিল'],
+ income:['মাসিক এয়ানত','সাধারণ অনুদান','বিশেষ অনুদান','সদকা','প্রবাসী এয়ানত','যাকাত','সদস্য চাঁদা','ভর্তি ফি','অন্যান্য প্রাপ্তি'],
+ expense:['মানবিক সহায়তা','দাওয়াহ কার্যক্রম','মিটিং ও আপ্যায়ন','অফিস পরিচালনা ব্যয়','প্রচার ও প্রকাশনা','শিক্ষা কার্যক্রম','যাতায়াত','বিদ্যুৎ ও ইন্টারনেট','অন্যান্য ব্যয়']};
+/* আগের সংস্করণে লেখা খাতের নাম নতুন নামে পড়া হয় */
+const OLD={'নগদ তহবিল':'নগদ হিসাব','আসবাবপত্র ও সরঞ্জাম':'আসবাবপত্র','বকেয়া দায়':'প্রদেয় অর্থ','প্রারম্ভিক তহবিল':'সাধারণ তহবিল','সদস্য এয়ানত':'মাসিক এয়ানত','সাধারণ দান':'সাধারণ অনুদান','সদকাহ':'সদকা','অন্যান্য আয়':'অন্যান্য প্রাপ্তি','দাওয়াহ ও অনুষ্ঠান':'দাওয়াহ কার্যক্রম','আপ্যায়ন':'মিটিং ও আপ্যায়ন','অফিস ভাড়া':'অফিস পরিচালনা ব্যয়','প্রকাশনা ও মুদ্রণ':'প্রচার ও প্রকাশনা'};
+const ENG={'নগদ হিসাব':'Cash in Hand','ব্যাংক হিসাব':'Bank Balance','বিকাশ হিসাব':'bKash','মাসিক এয়ানত':'Monthly Contribution','সাধারণ অনুদান':'General Donation','বিশেষ অনুদান':'Special Donation','সদকা':'Sadaqah','যাকাত':'Zakat','মানবিক সহায়তা':'Humanitarian Assistance','দাওয়াহ কার্যক্রম':'Dawah Activities','মিটিং ও আপ্যায়ন':'Meeting & Hospitality','আসবাবপত্র':'Furniture','সাধারণ তহবিল':'General Fund','প্রদেয় অর্থ':'Accounts Payable'};
 const KIND={asset:'সম্পদ',liability:'দায়',fund:'তহবিল',income:'আয়',expense:'ব্যয়'};
 const TABS={receipt:'তহবিল প্রাপ্তি হিসাব',payment:'তহবিল ব্যয় হিসাব',journal:'জাবেদা দাখিলা',ledger:'খতিয়ান হিসাব',income:'আয় ব্যয় বিবরণী',position:'আর্থিক অবস্থার বিবরণী'};
-let rows=[],custom=[],tab='receipt',from='',to='',head=CASH[0];
+const MN=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const DKIND={monthly:'মাসিক এয়ানত',sadaqah:'সদকা',probash:'প্রবাসী এয়ানত'};
+const p2=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const today=()=>ymd(new Date());
+let rows=[],custom=[],members=[],tab='receipt',month=today().slice(0,7),head='সাধারণ অনুদান',warn='';
 const h=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bn=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const en=s=>String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
 const paisa=r=>Math.round(Number(r.amount)*100);
-const tk=p=>(p<0?'(':'')+'৳'+bn((Math.abs(p)/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}))+(p<0?')':'');
-const dt=d=>bn(d.split('-').reverse().join('/'));
-const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
-const heads=k=>[...BASE[k],...custom.filter(c=>c.kind===k).map(c=>c.name)];
-const allHeads=()=>Object.keys(BASE).flatMap(heads);
+const num=p=>{const t=bn((Math.abs(p)/100).toLocaleString('en-IN',{maximumFractionDigits:2,minimumFractionDigits:p%100?2:0}));return p<0?'('+t+')':t};
+const tk=p=>'৳ '+num(p);
+const cell=p=>p?num(p):'';
+const dt=d=>bn(d.split('-').reverse().join('-'));
+const mName=v=>{const m=/^(\d{4})-(\d{2})/.exec(v||'');return m?MN[+m[2]-1]:''};
+const mTitle=()=>mName(month)+' '+bn(month.slice(0,4));
+const start=()=>month+'-01';
+const end=()=>{const[y,m]=month.split('-').map(Number);return ymd(new Date(y,m,0))};
+const heads=k=>[...BASE[k],...custom.filter(c=>c.kind===k&&!BASE[k].includes(c.name)).map(c=>c.name)];
+const allKinds=Object.keys(BASE);
+const kindOf=n=>allKinds.find(k=>heads(k).includes(n))||'asset';
+const isCash=n=>CASH.includes(n);
+const inM=r=>r.d>=start()&&r.d<=end();
+const bal=(name,list)=>list.reduce((s,r)=>s+(r.dr===name?paisa(r):0)-(r.cr===name?paisa(r):0),0);
 const opts=(kinds,sel,skip)=>kinds.map(k=>'<optgroup label="'+KIND[k]+'">'+heads(k).filter(n=>!(skip||[]).includes(n)).map(n=>'<option'+(n===sel?' selected':'')+'>'+h(n)+'</option>').join('')+'</optgroup>').join('');
 const cashOpts=()=>CASH.map(n=>'<option>'+n+'</option>').join('');
-const inRange=r=>(!from||r.d>=from)&&(!to||r.d<=to);
-/* ডেবিট − ক্রেডিট */
-const bal=(name,list)=>list.reduce((s,r)=>s+(r.dr===name?paisa(r):0)-(r.cr===name?paisa(r):0),0);
-const table=(cols,body)=>'<div class="acc-scroll"><table><thead><tr>'+cols.map(c=>'<th'+(/টাকা|ডেবিট|ক্রেডিট|জের/.test(c)?' class="n"':'')+'>'+c+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>';
-const none=n=>'<tr><td colspan="'+n+'">এই সময়ে কোনো হিসাব নেই।</td></tr>';
-const del=r=>'<button type="button" class="acc-del" data-del="'+r.id+'">মুছুন</button>';
-const filter=(onlyTo)=>'<div class="acc-filter">'+(onlyTo?'':'<label>শুরুর তারিখ<input type="date" id="accFrom" value="'+from+'"></label>')+'<label>'+(onlyTo?'যে তারিখ পর্যন্ত':'শেষ তারিখ')+'<input type="date" id="accTo" value="'+to+'"></label></div>';
-function form(){
- const f=x=>'<form class="acc-form" id="accForm"><label>তারিখ<input type="date" name="d" required value="'+today()+'"></label>'+x+'<label>টাকার পরিমাণ<input name="amount" inputmode="decimal" required placeholder="যেমন ৫০০"></label><label>বিবরণ<input name="note" maxlength="200" placeholder="কার কাছ থেকে / কী বাবদ"></label><button class="acc-btn">সংরক্ষণ করুন</button></form>';
- if(tab==='receipt')return f('<label>প্রাপ্তির খাত<select name="cr">'+opts(['income','liability','fund','asset'],'',CASH)+'</select></label><label>কোথায় জমা হলো<select name="dr">'+cashOpts()+'</select></label>');
- if(tab==='payment')return f('<label>ব্যয়ের খাত<select name="dr">'+opts(['expense','asset','liability'],'',CASH)+'</select></label><label>কোথা থেকে দেওয়া হলো<select name="cr">'+cashOpts()+'</select></label>');
- return f('<label>ডেবিট হিসাব<select name="dr">'+opts(Object.keys(BASE))+'</select></label><label>ক্রেডিট হিসাব<select name="cr">'+opts(Object.keys(BASE),'প্রারম্ভিক তহবিল')+'</select></label>')
-  +'<form class="acc-form" id="accHead"><label>নতুন খাতের নাম<input name="name" required maxlength="60"></label><label>খাতের ধরন<select name="kind">'+Object.keys(KIND).map(k=>'<option value="'+k+'">'+KIND[k]+'</option>').join('')+'</select></label><button class="acc-btn">খাত যোগ করুন</button></form>';
+const sum=l=>l.reduce((s,r)=>s+paisa(r),0);
+const isReceipt=r=>isCash(r.dr)&&!isCash(r.cr)&&kindOf(r.cr)!=='fund';
+const isPayment=r=>isCash(r.cr)&&!isCash(r.dr);
+
+/* ---------- পাতার সাধারণ অংশ ---------- */
+const ART='<svg class="sh-art" viewBox="0 0 800 170" preserveAspectRatio="none" aria-hidden="true"><path fill="#157a2e" d="M0 92C55 150 150 140 235 170H200C120 148 55 160 0 112Z"/><path fill="#9ccc3c" d="M0 124C60 160 120 150 190 170H150C90 160 45 168 0 140Z"/><path fill="#157a2e" d="M800 92C745 150 650 140 565 170H600C680 148 745 160 800 112Z"/><path fill="#9ccc3c" d="M800 124C740 160 680 150 610 170H650C710 160 755 168 800 140Z"/><path fill="#cfe8cc" d="M628 140v-44l4-14 4 14v24h14c0-14 12-22 24-32 12 10 24 18 24 32h12c0-22 18-36 30-46 12 10 30 24 30 46h6V96l4-14 4 14v44z"/></svg>';
+const LEAF='<svg width="46" height="40" viewBox="0 0 46 40" aria-hidden="true"><path fill="#3f9b2f" d="M22 38C6 34 2 22 4 10c12 2 20 12 18 28z"/><path fill="#6dbb3c" d="M24 38c0-18 8-30 20-34 2 18-6 30-20 34z"/></svg>';
+function sheet(o){
+ const img=document.querySelector('header a[href="#home"] img'),logo=img?img.src:'';
+ return '<div class="sh '+(o.wide?'wide ':'')+o.style+'" id="accSheet"><div class="sh-head">'+ART+'<div class="sh-logo">'+(logo?'<img src="'+h(logo)+'" alt="">':'')+'<div>আল আকসা<br>ইসলামী যুব সংঘ</div></div><div class="sh-tags"><div>ইলম আমল হেকমত</div><div>সমাজ জীবন</div></div>'
+  +'<h1>আল আকসা ইসলামী যুব সংঘ</h1><p>চর রাঘবপুর, বোররচর, সদর ময়মনসিংহ</p><div class="sh-title">'+o.title+'</div>'+(o.sub?'<span class="sh-sub">'+o.sub+'</span>':'')+(o.pill?'<br><span class="sh-pill">'+o.pill+'</span>':'')+'</div>'
+  +o.body+'<div class="sh-foot">'+LEAF+'<i></i><b>স্বচ্ছ হিসাব, সঠিক ব্যবস্থাপনা – সফল সংগঠন</b><i></i>'+LEAF+'</div></div>';
 }
+const SIGN='<div class="sh-sign"><div>কোষাধ্যক্ষ<br>(সাক্ষর)</div><div>সাধারণ সম্পাদক<br>(সাক্ষর)</div><div>সভাপতি<br>(সাক্ষর)</div></div>';
+const blank=(n,cols)=>Array(Math.max(0,n)).fill('<tr>'+'<td></td>'.repeat(cols)+'</tr>').join('');
+
+/* ---------- ছয়টি বিবরণী ---------- */
+function fundSheet(isR){
+ const l=rows.filter(r=>inM(r)&&(isR?isReceipt(r):isPayment(r))),key=isR?'cr':'dr';
+ const body=l.map(r=>'<tr><td class="c">'+dt(r.d)+'</td><td>'+h(r.party||'—')+'</td><td>'+h(r[key])+(r.note?' ('+h(r.note)+')':'')+'</td><td class="c">'+h(mName(r.mon||r.d))+'</td><td class="n">'+num(paisa(r))+'</td><td class="c">'+h(r.remark||'—')+'</td></tr>').join('')+blank(5-l.length,6);
+ return sheet({wide:1,style:'dark',title:isR?'তহবিল প্রাপ্তির বিবরণী':'তহবিল ব্যয় হিসাবের বিবরণী',pill:'মাস: '+mTitle(),
+  body:'<table><colgroup><col style="width:14%"><col style="width:22%"><col style="width:28%"><col style="width:12%"><col style="width:12%"><col style="width:12%"></colgroup><thead><tr><th>তারিখ</th><th>নাম</th><th>বিবরণ</th><th>মাস</th><th>টাকা (৳)</th><th>মন্তব্য</th></tr></thead><tbody>'+body
+   +'<tr class="t"><td></td><td class="l" colspan="2">'+(isR?'মোট তহবিল প্রাপ্তি':'মোট তহবিল ব্যয়')+'</td><td></td><td class="n">'+(l.length?tk(sum(l)):'')+'</td><td class="c">—</td></tr></tbody></table>'+SIGN});
+}
+const acName=n=>h(n)+(ENG[n]?' ('+ENG[n]+')':'');
 const V={
- receipt(){return cashView('receipt','cr','dr','প্রাপ্তির খাত','জমা','মোট প্রাপ্তি')},
- payment(){return cashView('payment','dr','cr','ব্যয়ের খাত','প্রদান','মোট ব্যয়')},
- journal(){const l=rows.filter(inRange),t=l.reduce((s,r)=>s+paisa(r),0);
-  return form()+filter()+table(['তারিখ','দাখিলা নং','হিসাবের নাম ও বিবরণ','ডেবিট (৳)','ক্রেডিট (৳)',''],l.length?l.map(r=>'<tr><td>'+dt(r.d)+'</td><td>'+bn(r.id)+'</td><td>'+h(r.dr)+' — ডেবিট<br>&emsp;'+h(r.cr)+' — ক্রেডিট'+(r.note?'<br><small>('+h(r.note)+')</small>':'')+'</td><td class="n">'+tk(paisa(r))+'</td><td class="n"><br>'+tk(paisa(r))+'</td><td>'+del(r)+'</td></tr>').join('')+'<tr class="t"><td colspan="3">মোট</td><td class="n">'+tk(t)+'</td><td class="n">'+tk(t)+'</td><td></td></tr>':none(6))},
- ledger(){let run=from?bal(head,rows.filter(r=>r.d<from)):0;const l=rows.filter(r=>inRange(r)&&(r.dr===head||r.cr===head));
-  const side=v=>tk(Math.abs(v))+(v>0?' ডে.':v<0?' ক্রে.':'');
-  let body='<tr><td></td><td>প্রারম্ভিক জের</td><td></td><td></td><td class="n">'+side(run)+'</td></tr>';
-  body+=l.map(r=>{const isDr=r.dr===head;run+=(isDr?1:-1)*paisa(r);return '<tr><td>'+dt(r.d)+'</td><td>'+h(isDr?r.cr:r.dr)+(r.note?'<br><small>'+h(r.note)+'</small>':'')+'</td><td class="n">'+(isDr?tk(paisa(r)):'')+'</td><td class="n">'+(isDr?'':tk(paisa(r)))+'</td><td class="n">'+side(run)+'</td></tr>'}).join('');
-  body+='<tr class="t"><td colspan="4">সমাপনী জের</td><td class="n">'+side(run)+'</td></tr>';
-  return '<div class="acc-filter"><label>হিসাবের খাত<select id="accHeadSel">'+opts(Object.keys(BASE),head)+'</select></label></div>'+filter()+'<h3><b>'+h(head)+' হিসাব</b></h3>'+table(['তারিখ','বিবরণ','ডেবিট (৳)','ক্রেডিট (৳)','জের (৳)'],body)},
- income(){const l=rows.filter(inRange);
-  const part=(k,sign,title)=>{let t=0;const b=heads(k).map(n=>{const v=sign*bal(n,l);t+=v;return v?'<tr><td>'+h(n)+'</td><td class="n">'+tk(v)+'</td></tr>':''}).join('');return{t,html:table([title,'টাকা'],(b||none(2))+'<tr class="t"><td>মোট '+title+'</td><td class="n">'+tk(t)+'</td></tr>')}};
-  const i=part('income',-1,'আয়'),e=part('expense',1,'ব্যয়'),s=i.t-e.t;
-  return filter()+i.html+e.html+table(['ফলাফল','টাকা'],'<tr class="t"><td>'+(s<0?'ঘাটতি (আয়ের চেয়ে ব্যয় বেশি)':'উদ্বৃত্ত (ব্যয়ের চেয়ে আয় বেশি)')+'</td><td class="n">'+tk(Math.abs(s))+'</td></tr>')},
- position(){const l=rows.filter(r=>!to||r.d<=to);
-  const part=(k,sign)=>{let t=0;const b=heads(k).map(n=>{const v=sign*bal(n,l);t+=v;return v?'<tr><td>'+h(n)+'</td><td class="n">'+tk(v)+'</td></tr>':''}).join('');return{t,b}};
-  const a=part('asset',1),li=part('liability',-1),f=part('fund',-1);
-  const s=heads('income').reduce((x,n)=>x-bal(n,l),0)-heads('expense').reduce((x,n)=>x+bal(n,l),0);
-  return filter(true)+table(['সম্পদ','টাকা'],(a.b||none(2))+'<tr class="t"><td>মোট সম্পদ</td><td class="n">'+tk(a.t)+'</td></tr>')
-   +table(['দায় ও তহবিল','টাকা'],li.b+f.b+'<tr><td>সঞ্চিত উদ্বৃত্ত / (ঘাটতি)</td><td class="n">'+tk(s)+'</td></tr><tr class="t"><td>মোট দায় ও তহবিল</td><td class="n">'+tk(li.t+f.t+s)+'</td></tr>')}
+ receipt:()=>fundSheet(true),
+ payment:()=>fundSheet(false),
+ journal(){const l=rows.filter(inM),t=sum(l);
+  const body=l.map(r=>'<tr><td class="c" rowspan="2">'+dt(r.d)+'</td><td class="c" rowspan="2">'+r.v+'</td><td>'+acName(r.dr)+'</td><td class="n">'+num(paisa(r))+'</td><td class="c">—</td></tr><tr class="alt"><td>'+acName(r.cr)+(r.party||r.note?' <small>— '+h([r.party,r.note].filter(Boolean).join(', '))+'</small>':'')+'</td><td class="c">—</td><td class="n">'+num(paisa(r))+'</td></tr>').join('')+blank(6-l.length*2,5);
+  const box=(t,items)=>'<div><h4>'+t+'</h4><ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+  return sheet({wide:1,style:'dark',title:'জাবেদা (General Journal)',sub:mTitle()+' | মুদ্রা: বাংলাদেশি টাকা (BDT)',
+   body:'<table><colgroup><col style="width:13%"><col style="width:13%"><col style="width:44%"><col style="width:15%"><col style="width:15%"></colgroup><thead><tr><th>তারিখ</th><th>ভাউচার নং</th><th>হিসাবের নাম ও বিবরণ</th><th>ডেবিট (৳)</th><th>ক্রেডিট (৳)</th></tr></thead><tbody>'+body+'<tr class="t"><td></td><td></td><td class="l">সর্বমোট</td><td class="n">'+(l.length?num(t):'')+'</td><td class="n">'+(l.length?num(t):'')+'</td></tr></tbody></table>'
+   +'<div class="sh-boxes">'+box('মূল হিসাবের খাত (Chart of Accounts – সংক্ষিপ্ত)',['• <b>প্রাপ্তি:</b> অনুদান, মাসিক এয়ানত, সদস্য চাঁদা, যাকাত, সদকা','• <b>ব্যয়:</b> মানবিক সহায়তা, দাওয়াহ, মিটিং, প্রশাসনিক ব্যয় ইত্যাদি','• <b>সম্পদ:</b> নগদ, ব্যাংক, আসবাবপত্র','• <b>দায়:</b> প্রদেয় অর্থ, প্রকল্প তহবিলের অবশিষ্ট','• <b>তহবিল:</b> সাধারণ তহবিল, প্রকল্প তহবিল, যাকাত তহবিল'])
+   +box('গুরুত্বপূর্ণ নিয়মাবলি',['১. প্রতিটি লেনদেনের জন্য আলাদা ভাউচার রাখুন।','২. ডেবিট ও ক্রেডিট সমান হতে হবে।','৩. অনুদান বা এয়ানতের রসিদ সংরক্ষণ করুন।','৪. ব্যয়ের বিল/ভাউচার রাখুন।','৫. নির্দিষ্ট প্রকল্পের অর্থ আলাদা রাখুন।'])
+   +box('প্রস্তাবিত বিবরণীসমূহ',['✓ প্রাপ্তি ও প্রদান হিসাব (Receipts & Payments Account)','✓ আয় ও ব্যয় বিবরণী (Income & Expenditure Account)','✓ আর্থিক অবস্থার বিবরণী (Statement of Financial Position)','✓ তহবিলভিত্তিক হিসাব (Fund Accounting)'])+'</div>'})},
+ ledger(){const k=kindOf(head),sg=(k==='asset'||k==='expense')?1:-1;let run=sg*bal(head,rows.filter(r=>r.d<start()));
+  const l=rows.filter(r=>inM(r)&&(r.dr===head||r.cr===head));let D=0,C=0;
+  let body='<tr class="alt"><td colspan="2"><b>শুরুর ব্যালেন্স (১লা '+mTitle()+')</b></td><td></td><td></td><td></td><td class="c">'+num(run)+'</td></tr>';
+  body+=l.map(r=>{const d=r.dr===head?paisa(r):0,c=r.cr===head?paisa(r):0;D+=d;C+=c;run+=sg*(d-c);const other=d?r.cr:r.dr;
+   return '<tr><td class="c">'+dt(r.d)+'</td><td>'+h(r.note||other)+(r.party?' — '+h(r.party):'')+'</td><td class="c">'+r.v+'</td><td class="c">'+(d?num(d):'—')+'</td><td class="c">'+(c?num(c):'—')+'</td><td class="c">'+num(run)+'</td></tr>'}).join('')+blank(4-l.length,6);
+  body+='<tr class="t"><td></td><td class="l">মোট</td><td></td><td class="c">'+cell(D)+'</td><td class="c">'+cell(C)+'</td><td class="c">'+num(run)+'</td></tr>';
+  return sheet({wide:1,style:'dark',title:'খতিয়ান (Ledger)',sub:'হিসাবের নাম: '+acName(head),
+   body:'<table><colgroup><col style="width:14%"><col style="width:28%"><col style="width:12%"><col style="width:15%"><col style="width:15%"><col style="width:16%"></colgroup><thead><tr><th>তারিখ</th><th>বিবরণ</th><th>জাবেদা নং</th><th>ডেবিট (৳)</th><th>ক্রেডিট (৳)</th><th>ব্যালেন্স (৳)</th></tr></thead><tbody>'+body+'</tbody></table><div class="sh-boxes"><div style="flex:0 0 42%"><h4>মন্তব্য</h4><ul><li>এই খতিয়ানে প্রতি হিসাবের আলাদা ব্যালেন্স সংরক্ষিত থাকবে। প্রয়োজন অনুযায়ী অন্যান্য হিসাবের খতিয়ানও তৈরি করা হবে।</li></ul></div><section style="flex:1">'+SIGN+'</section></div>'})},
+ income(){const l=rows.filter(inM);
+  /* নমুনার সারিগুলো সবসময় থাকে; অন্য খাতে টাকা থাকলে বাড়তি সারি যোগ হয় */
+  const part=(k,sg,fixed,last)=>{const extra=heads(k).filter(n=>!fixed.includes(n)&&n!==last&&bal(n,l));let t=0;const b=[...fixed,...extra,last].map(n=>{const v=sg*bal(n,l);t+=v;return '<tr><td style="padding-left:28px">'+h(n)+'</td><td class="n">'+cell(v)+'</td></tr>'}).join('');return{t,b}};
+  const i=part('income',-1,['মাসিক এয়ানত','সাধারণ অনুদান','বিশেষ অনুদান','সদকা'],'অন্যান্য প্রাপ্তি'),e=part('expense',1,['মানবিক সহায়তা','দাওয়াহ কার্যক্রম','মিটিং ও আপ্যায়ন','অফিস পরিচালনা ব্যয়','প্রচার ও প্রকাশনা'],'অন্যান্য ব্যয়'),s=i.t-e.t;
+  const tb=(t,p,f)=>'<table><colgroup><col style="width:69%"><col></colgroup><thead><tr><th>'+t+'</th><th>টাকা (৳)</th></tr></thead><tbody>'+p.b+'<tr class="t"><td class="l">'+f+'</td><td class="n">'+tk(p.t)+'</td></tr></tbody></table>';
+  return sheet({style:'light',title:'আয়-ব্যয় বিবরণী',sub:'(Income &amp; Expenditure Statement)<br>মাস: '+mTitle(),
+   body:tb('ক. আয় / প্রাপ্তি (Income / Receipts)',i,'মোট আয় / প্রাপ্তি')+tb('খ. ব্যয় (Expenditure)',e,'মোট ব্যয়')+'<div class="sh-grand"><span>এই মাসের '+(s<0?'ঘাটতি (Deficit)':'উদ্বৃত্ত (Surplus)')+'</span><span>'+tk(Math.abs(s))+'</span></div>'+SIGN+'<div class="sh-note"><b>বি: দ্র:</b> এই বিবরণীটি সংগঠনের অভ্যন্তরীণ হিসাবের ভিত্তিতে প্রস্তুতকৃত।</div>'})},
+ position(){const to=end(),l=rows.filter(r=>r.d<=to),yr=month.slice(0,4)+'-01-01';
+  const B=(names,sg,list)=>sg*names.reduce((s,n)=>s+bal(n,list||l),0);
+  const rest=(k,used)=>heads(k).filter(n=>!used.includes(n));
+  const surplus=list=>-[...heads('income'),...heads('expense')].reduce((s,n)=>s+bal(n,list),0);
+  const tb=(t,items,f)=>{const total=items.reduce((s,x)=>s+x[1],0);return{total,html:'<table><colgroup><col style="width:69%"><col></colgroup><thead><tr><th>'+t+'</th><th>টাকা (৳)</th></tr></thead><tbody>'+items.map(x=>'<tr><td style="padding-left:28px">'+x[0]+'</td><td class="n">'+cell(x[1])+'</td></tr>').join('')+'<tr class="t"><td class="l">'+f+'</td><td class="n">'+tk(total)+'</td></tr></tbody></table>'}};
+  const a=tb('সম্পদ (Assets)',[['নগদ অর্থ (Cash in Hand)',B(CASH,1)],['অনুদান প্রাপ্য (Donation Receivable)',B(['অনুদান প্রাপ্য'],1)],['মোজুদ সামগ্রী (Store / Relief Material)',B(['মোজুদ সামগ্রী'],1)],['আসবাবপত্র (Furniture &amp; Fixtures)',B(['আসবাবপত্র'],1)],['অন্যান্য সম্পদ (Other Assets)',B(rest('asset',[...CASH,'অনুদান প্রাপ্য','মোজুদ সামগ্রী','আসবাবপত্র']),1)]],'মোট সম্পদ (Total Assets)');
+  const li=tb('দায় (Liabilities)',[['প্রদেয় অর্থ (Accounts Payable)',B(['প্রদেয় অর্থ'],-1)],['অন্যান্য প্রদেয় (Other Payables)',B(rest('liability',['প্রদেয় অর্থ']),-1)]],'মোট দায় (Total Liabilities)');
+  const f=tb('তহবিল ও স্থিতি (Funds &amp; Accumulated Surplus)',[['সাধারণ তহবিল (General Fund)',B(rest('fund',['বিশেষ তহবিল']),-1)],['বিশেষ তহবিল (Project Fund)',B(['বিশেষ তহবিল'],-1)],['পূর্ববর্তী বছরের উদ্বৃত্ত (Accumulated Surplus)',surplus(l.filter(r=>r.d<yr))],['চলতি বছরের উদ্বৃত্ত (Current Year Surplus)',surplus(l.filter(r=>r.d>=yr))]],'মোট তহবিল (Total Funds)');
+  return sheet({style:'light',title:'আর্থিক অবস্থার বিবরণী',sub:'(Statement of Financial Position)<br>তারিখ: '+bn(+to.slice(8))+' '+mTitle(),
+   body:a.html+li.html+f.html+'<div class="sh-grand"><span>সর্বমোট (Total)</span><span>'+tk(li.total+f.total)+'</span></div>'+SIGN+'<div class="sh-note"><b>বি: দ্র:</b> এই বিবরণীটি সংগঠনের হিসাবের ভিত্তিতে প্রস্তুতকৃত।</div>'})}
 };
-function cashView(type,key,cashKey,label,cashLabel,totalLabel){
- const l=rows.filter(r=>r.type===type&&inRange(r)),t=l.reduce((s,r)=>s+paisa(r),0);
- const hand=CASH.reduce((s,n)=>s+bal(n,rows),0);
- return form()+'<p><b>বর্তমান তহবিল (নগদ + ব্যাংক + বিকাশ): '+tk(hand)+'</b></p>'+filter()+table(['তারিখ',label,cashLabel,'বিবরণ','টাকা',''],l.length?l.map(r=>'<tr><td>'+dt(r.d)+'</td><td>'+h(r[key])+'</td><td>'+h(r[cashKey])+'</td><td>'+h(r.note)+'</td><td class="n">'+tk(paisa(r))+'</td><td>'+del(r)+'</td></tr>').join('')+'<tr class="t"><td colspan="4">'+totalLabel+'</td><td class="n">'+tk(t)+'</td><td></td></tr>':none(6));
+
+/* ---------- এন্ট্রি ফরম ---------- */
+function form(){
+ const f=(x,who)=>'<form class="acc-form" id="accForm"><label>তারিখ<input type="date" name="d" required value="'+today()+'"></label><label>নাম'+who+'<input name="party" list="accMembers" maxlength="80" autocomplete="off"></label>'+x+'<label>টাকার পরিমাণ<input name="amount" inputmode="decimal" required placeholder="যেমন ৫০০"></label><label>কোন মাসের<input type="month" name="mon" value="'+today().slice(0,7)+'"></label><label>বিবরণ (ঐচ্ছিক)<input name="note" maxlength="200"></label><label>মন্তব্য (ঐচ্ছিক)<input name="remark" maxlength="100"></label><button class="acc-btn">সংরক্ষণ করুন</button></form><datalist id="accMembers">'+members.map(m=>'<option value="'+h(m)+'">').join('')+'</datalist>';
+ if(tab==='receipt')return '<p class="acc-hint">বিকাশে পাঠানো দান ও এয়ানত <b>অ্যাডমিন প্যানেলে নিশ্চিত করলেই</b> এখানে চলে আসে, আবার লিখবেন না। হাতে নগদ পাওয়া টাকা নিচে লিখুন।</p>'+f('<label>প্রাপ্তির খাত<select name="cr">'+opts(['income','liability','asset'],'মাসিক এয়ানত',CASH)+'</select></label><label>কোথায় জমা হলো<select name="dr">'+cashOpts()+'</select></label>','');
+ if(tab==='payment')return f('<label>ব্যয়ের খাত<select name="dr">'+opts(['expense','asset','liability'],'মানবিক সহায়তা',CASH)+'</select></label><label>কোথা থেকে দেওয়া হলো<select name="cr">'+cashOpts()+'</select></label>',' (কাকে / কার মাধ্যমে)');
+ if(tab==='journal')return f('<label>ডেবিট হিসাব<select name="dr">'+opts(allKinds)+'</select></label><label>ক্রেডিট হিসাব<select name="cr">'+opts(allKinds,'সাধারণ তহবিল')+'</select></label>','')
+  +'<form class="acc-form" id="accHead"><label>নতুন খাতের নাম<input name="name" required maxlength="60"></label><label>খাতের ধরন<select name="kind">'+Object.keys(KIND).map(k=>'<option value="'+k+'">'+KIND[k]+'</option>').join('')+'</select></label><button class="acc-btn">খাত যোগ করুন</button></form>';
+ return '';
 }
+function entryList(){
+ if(!['receipt','payment','journal'].includes(tab))return '';
+ const l=rows.filter(r=>inM(r)&&r.id&&(tab==='journal'||(tab==='receipt'?isReceipt(r):isPayment(r))));
+ return l.length?'<details><summary>ভুল এন্ট্রি মুছতে এখানে চাপুন ('+bn(l.length)+')</summary>'+l.map(r=>'<div class="acc-li"><span>'+r.v+' · '+dt(r.d)+' · '+h(r.party||r.dr)+' · '+tk(paisa(r))+'</span><button type="button" class="acc-del" data-del="'+r.id+'">মুছুন</button></div>').join('')+'</details>':'';
+}
+function fit(){const s=$('accSheet');if(!s)return;s.style.zoom=1;const w=$('accBody').clientWidth;if(s.offsetWidth>w)s.style.zoom=w/s.offsetWidth}
 function draw(){
  $('accNav').innerHTML=Object.keys(TABS).map(k=>'<button type="button" data-t="'+k+'" class="'+(tab===k?'on':'')+'">'+TABS[k]+'</button>').join('');
  $('accNav').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
- const body=$('accBody');body.innerHTML=V[tab]();
- const on=(id,fn)=>{const e=$(id);if(e)e.onchange=()=>{fn(e.value);draw()}};
- on('accFrom',v=>from=v);on('accTo',v=>to=v);on('accHeadSel',v=>head=v);
+ const body=$('accBody');
+ body.innerHTML=(warn?'<p class="acc-warn">'+h(warn)+'</p>':'')+form()+'<div class="acc-filter"><label>'+(tab==='position'?'কোন মাস শেষের অবস্থা':'কোন মাসের হিসাব')+'<input type="month" id="accMonth" value="'+month+'"></label>'+(tab==='ledger'?'<label>হিসাবের খাত<select id="accHeadSel">'+opts(allKinds,head)+'</select></label>':'')+'</div>'+V[tab]()+entryList();
+ fit();
+ $('accMonth').onchange=e=>{if(e.target.value){month=e.target.value;draw()}};
+ const hs=$('accHeadSel');if(hs)hs.onchange=()=>{head=hs.value;draw()};
  body.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('এই দাখিলাটি মুছবেন? সব বিবরণী থেকেও বাদ যাবে।'))return;const{error}=await sb.from('acc_entries').delete().eq('id',b.dataset.del);if(error)return alert('মোছা যায়নি: '+error.message);load()});
  const f=$('accForm');if(f)f.onsubmit=async e=>{e.preventDefault();const x=Object.fromEntries(new FormData(f));
   const a=en(x.amount).replace(/[,\s]/g,'');if(!/^\d{1,11}(\.\d{1,2})?$/.test(a)||!(+a>0))return alert('সঠিক টাকার পরিমাণ লিখুন');
   if(x.dr===x.cr)return alert('ডেবিট ও ক্রেডিট হিসাব একই হতে পারবে না');
   if(tab==='payment'&&Math.round(a*100)>bal(x.cr,rows)&&!confirm(x.cr+'-এ যথেষ্ট টাকা নেই। তবুও সংরক্ষণ করবেন?'))return;
   const b=f.querySelector('button');b.disabled=true;
-  const{error}=await sb.from('acc_entries').insert({d:x.d,type:tab,dr:x.dr,cr:x.cr,amount:a,note:x.note.trim()});
-  if(error){b.disabled=false;return alert('সংরক্ষণ ব্যর্থ: '+error.message)}load()};
+  const{error}=await sb.from('acc_entries').insert({d:x.d,type:tab,dr:x.dr,cr:x.cr,amount:a,note:x.note.trim(),party:x.party.trim(),mon:x.mon,remark:x.remark.trim()});
+  if(error){b.disabled=false;return alert('সংরক্ষণ ব্যর্থ: '+error.message+(/party|mon|remark|column|PGRST204/i.test(error.message+error.code)?'\nSupabase-এ accounts-2.sql একবার Run করুন।':''))}
+  month=x.d.slice(0,7);load()};
  const nf=$('accHead');if(nf)nf.onsubmit=async e=>{e.preventDefault();const x=Object.fromEntries(new FormData(nf));x.name=x.name.trim();
-  if(!x.name||allHeads().includes(x.name))return alert('এই নামের খাত আগে থেকেই আছে বা নাম ফাঁকা');
+  if(!x.name||OLD[x.name]||allKinds.some(k=>heads(k).includes(x.name)))return alert('এই নামের খাত আগে থেকেই আছে বা নাম ফাঁকা');
   const{error}=await sb.from('acc_heads').insert(x);if(error)return alert('খাত যোগ করা যায়নি: '+error.message);load()};
 }
-async function fetchAll(){let out=[];for(let i=0;;i+=1000){const{data,error}=await sb.from('acc_entries').select('*').order('d').order('id').range(i,i+999);if(error)throw error;out=out.concat(data);if(data.length<1000)return out}}
+
+/* ---------- তথ্য আনা ---------- */
+async function pages(table,order){let out=[];for(let i=0;;i+=1000){const{data,error}=await sb.from(table).select('*').order(order).order('id').range(i,i+999);if(error)throw error;out=out.concat(data);if(data.length<1000)return out}}
+const jv=(p,n)=>p+'-'+String(n).padStart(3,'0');
 async function load(){
  try{if(!initSb())throw new Error('Supabase লোড হয়নি, ইন্টারনেট চেক করুন');
   const{data:ok}=await sb.rpc('is_admin');if(!ok){shut();return alert('এই অংশটি শুধু অ্যাডমিনদের জন্য')}
-  const[e,c]=await Promise.all([fetchAll(),sb.from('acc_heads').select('name,kind').order('name')]);if(c.error)throw c.error;
-  rows=e;custom=c.data;draw()}
- catch(x){console.error(x);$('accNav').innerHTML='';$('accBody').innerHTML='<p class="acc-msg">হিসাব লোড করা যায়নি: '+h(x.message||x)+'<br>প্রথমবার হলে Supabase-এ <b>accounts.sql</b> একবার Run করুন।</p>'}
+  warn='';
+  const[e,c,don,pm]=await Promise.all([pages('acc_entries','d'),sb.from('acc_heads').select('name,kind').order('name'),
+   pages('donations','created_at').catch(x=>{warn='সদস্যদের দানের তথ্য আনা যায়নি, তাই হিসাবে সেগুলো ধরা হয়নি: '+(x.message||x);return[]}),
+   sb.from('profiles').select('name').eq('status','approved').order('name')]);
+  if(c.error)throw c.error;
+  custom=c.data;members=(pm.data||[]).map(m=>m.name).filter(Boolean);
+  const own=e.map(r=>({...r,dr:OLD[r.dr]||r.dr,cr:OLD[r.cr]||r.cr,v:jv('JV',r.id)}));
+  const auto=don.map((r,i)=>({r,v:jv('DN',i+1)})).filter(x=>x.r.status==='confirmed').map(({r,v})=>({d:ymd(new Date(r.created_at)),dr:'বিকাশ হিসাব',cr:DKIND[r.kind]||'সাধারণ অনুদান',amount:r.amount,party:r.donor_name,mon:r.for_month||'',note:'',remark:r.trx_id?'বিকাশ':'',v}));
+  rows=own.concat(auto).sort((a,b)=>a.d.localeCompare(b.d)||a.v.localeCompare(b.v,undefined,{numeric:true}));
+  draw()}
+ catch(x){console.error(x);$('accNav').innerHTML='';$('accBody').innerHTML='<p class="acc-msg">হিসাব লোড করা যায়নি: '+h(x.message||x)+'<br>প্রথমবার হলে Supabase-এ <b>accounts.sql</b> ও <b>accounts-2.sql</b> Run করুন।</p>'}
 }
-function shut(){panel.hidden=true;document.body.style.overflow='';rows=[];custom=[];$('accNav').innerHTML=$('accBody').innerHTML=''}
+/* ---------- ছবি / PDF ---------- */
+async function capture(){
+ const s=$('accSheet');if(!s)throw new Error('আগে একটি বিবরণী খুলুন');
+ if(!window.html2canvas)throw new Error('ডাউনলোড টুল লোড হয়নি, ইন্টারনেট চেক করুন');
+ await document.fonts.ready;
+ const c=s.cloneNode(true);c.style.cssText='zoom:1;position:fixed;left:-99999px;top:0;margin:0;box-shadow:none';panel.appendChild(c);
+ /* Tailwind-এর img{display:block} থাকলে html2canvas লেখা নিচে সরিয়ে আঁকে */
+ const fix=document.createElement('style');fix.textContent='body img{display:inline-block}';document.head.appendChild(fix);
+ try{return await html2canvas(c,{scale:2,backgroundColor:'#ffffff',useCORS:true,windowWidth:1200})}finally{c.remove();fix.remove()}
+}
+const fname=()=>'al-aqsa-'+tab+'-'+month;
+async function dl(b,kind){b.disabled=true;try{const cv=await capture();
+  if(kind==='png'){const blob=await new Promise(r=>cv.toBlob(r,'image/png'));await saveFile(fname()+'.png',blob)}
+  else{if(!window.jspdf)throw new Error('PDF টুল লোড হয়নি, ইন্টারনেট চেক করুন');const land=cv.width>cv.height,doc=new jspdf.jsPDF({orientation:land?'l':'p',unit:'mm',format:'a4'});
+   const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),k=Math.min((W-10)/cv.width,(H-10)/cv.height);
+   doc.addImage(cv.toDataURL('image/jpeg',.94),'JPEG',(W-cv.width*k)/2,5,cv.width*k,cv.height*k);await saveFile(fname()+'.pdf',doc.output('blob'))}}
+ catch(x){console.error(x);alert('ডাউনলোড করা যায়নি: '+(x.message||x))}b.disabled=false}
+function shut(){panel.hidden=true;document.body.style.overflow='';rows=[];custom=[];members=[];$('accNav').innerHTML=$('accBody').innerHTML=''}
 btn.onclick=()=>{panel.hidden=false;document.body.style.overflow='hidden';$('accBody').textContent='লোড হচ্ছে…';load()};
-$('accClose').onclick=shut;$('accPrint').onclick=()=>window.print();
+$('accClose').onclick=shut;$('accImg').onclick=e=>dl(e.target,'png');$('accPdf').onclick=e=>dl(e.target,'pdf');
+$('accPrint').onclick=()=>window.print();
+window.addEventListener('beforeprint',()=>{const s=$('accSheet');if(s&&!panel.hidden)s.style.zoom=s.classList.contains('wide')?.66:.86});
+window.addEventListener('afterprint',fit);window.addEventListener('resize',fit);
 try{if(initSb())sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')shut()})}catch(e){}
 })();
 </script>
