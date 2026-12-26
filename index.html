@@ -3851,6 +3851,8 @@ place();document.fonts.ready.then(start)})();</script>
 const BOOKS={a:'adorsho-jubok.pdf',b:'alor-pothe-ahban.pdf',c:'he-jubok-esho-muktir-mohonay.pdf'};
 const CDN='https://cdnjs.cloudflare.com/ajax/libs/';
 const $=id=>document.getElementById(id),root=$('fbk');
+/* পাশে ফাইল না পেলে (যেমন কম্পিউটার থেকে HTML খুললে) GitHub-এর কপি থেকে আনা হয় */
+const REMOTE='https://cdn.jsdelivr.net/gh/ahsanhabibassdib31/Al-Aqsa-Islami-Jubo-Shongo@main/';
 let key='',title='',cover='',pages=[],busy=false,sp=0,np=2,token=0,overflow='';
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const st=m=>$('fkSt').textContent=m;
@@ -3902,9 +3904,9 @@ async function open(k){
  try{history.pushState({flip:k},'')}catch(e){}
  size();draw();
  const file=BOOKS[k].replace('.pdf','-pages.js');
- try{await script(file);const list=window.BOOKPAGES&&BOOKPAGES[k];if(!list)throw new Error('data');if(my!==token)return;
+ try{await script(file).catch(()=>script(REMOTE+file));const list=window.BOOKPAGES&&BOOKPAGES[k];if(!list)throw new Error('data');if(my!==token)return;
   pages=[cover,...list];draw();st('পাতা ওল্টাতে পাতায় চাপ দিন বা আঙুল দিয়ে টানুন')}
- catch(e){console.error(e);if(my===token)st('বইয়ের পাতার ফাইল পাওয়া যায়নি: '+file+' (GitHub-এ আপলোড করুন)')}
+ catch(e){console.error(e);if(my===token)st('বইয়ের পাতার ফাইল পাওয়া যায়নি: '+file+' — ইন্টারনেট চেক করে আবার চেষ্টা করুন')}
 }
 function hide(){if(root.hidden)return;token++;root.hidden=true;document.body.style.overflow=overflow;pages=[]}
 const close=()=>{if(history.state&&history.state.flip)history.back();else hide()};
@@ -3913,14 +3915,15 @@ async function download(btn){
  const file=BOOKS[key],name=file,old=btn.textContent;btn.disabled=true;btn.textContent='তৈরি হচ্ছে…';
  try{
   await script(CDN+'pdf-lib/1.17.1/pdf-lib.min.js');
-  const res=await fetch(file);if(!res.ok)throw new Error(res.status);
+  const get=async u=>{const x=await fetch(u);if(!x.ok)throw new Error(x.status);return x};
+  const res=await get(file).catch(()=>get(REMOTE+file));
   const doc=await PDFLib.PDFDocument.load(await res.arrayBuffer());
   const jpg=await doc.embedJpg(cover),{width,height}=doc.getPage(0).getSize();
   doc.insertPage(0,[width,height]).drawImage(jpg,{x:0,y:0,width,height});
   await saveFile(name,new Blob([await doc.save()],{type:'application/pdf'}));
  }catch(e){console.error(e);
   /* কভার জোড়া না গেলে মূল PDF-টিই নামবে */
-  const a=document.createElement('a');a.href=file;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+  const a=document.createElement('a');a.href=location.protocol==='file:'?REMOTE+file:file;a.download=name;document.body.appendChild(a);a.click();a.remove()}
  btn.disabled=false;btn.textContent=old;
 }
 document.addEventListener('click',async e=>{
