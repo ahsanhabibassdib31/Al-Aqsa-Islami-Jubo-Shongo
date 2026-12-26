@@ -3846,12 +3846,12 @@ place();document.fonts.ready.then(start)})();</script>
 </div>
 <script>
 /* ===== তিনটি বই: পাতা উল্টানো (A5) ও ডাউনলোড =====
-   পাতাগুলো রিপোজিটরির PDF থেকে আসে; প্রথম পাতা বইয়ের কভার। বই বদলাতে শুধু PDF বদলান। */
+   পাতার ছবি আছে *-pages.js ফাইলে, ডাউনলোড হয় PDF থেকে; প্রথম পাতা বইয়ের কভার। বই বদলালে দুটোই বদলান। */
 (function(){
 const BOOKS={a:'adorsho-jubok.pdf',b:'alor-pothe-ahban.pdf',c:'he-jubok-esho-muktir-mohonay.pdf'};
 const CDN='https://cdnjs.cloudflare.com/ajax/libs/';
 const $=id=>document.getElementById(id),root=$('fbk');
-let key='',title='',cover='',pdf=null,pages=[],busy=false,sp=0,np=2,token=0,overflow='';
+let key='',title='',cover='',pages=[],busy=false,sp=0,np=2,token=0,overflow='';
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const st=m=>$('fkSt').textContent=m;
 const loaded={};
@@ -3871,16 +3871,6 @@ function fill(el,i,extra){
  const has=i>=0&&i<count();
  el.className='bk-pg '+extra+(has?'':' bk-empty');
  el.innerHTML=!has?'':pages[i]?'<img src="'+pages[i]+'" alt="পৃষ্ঠা '+bn(i+1)+'">':'<div class="fk-wait">লোড হচ্ছে…</div>';
-}
-/* PDF-এর পাতা একে একে ছবি বানানো হয় (i=0 হলো কভার) */
-async function renderPages(my){
- for(let n=1;n<=pdf.numPages;n++){
-  const p=await pdf.getPage(n),base=p.getViewport({scale:1}),v=p.getViewport({scale:1100/base.width});
-  const c=document.createElement('canvas');c.width=v.width;c.height=v.height;
-  await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
-  if(my!==token)return;
-  pages[n]=c.toDataURL('image/jpeg',.9);if(!busy)draw();
- }
 }
 function draw(){
  const[l,r]=LR(sp),L=$('fkL'),R=$('fkR');
@@ -3904,22 +3894,19 @@ async function load(k){
  const t=document.getElementById('book-'+k);if(!t||!BOOKS[k])return false;
  key=k;title=t.dataset.title;cover=t.content.querySelector('img.rd-cover').src;return true;
 }
-async function getPdf(){
- await script(CDN+'pdf.js/3.11.174/pdf.min.js');
- pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+'pdf.js/3.11.174/pdf.worker.min.js';
- return pdfjsLib.getDocument({url:BOOKS[key],isEvalSupported:false}).promise;
-}
 async function open(k){
  if(!await load(k))return;
- const my=++token;pdf=null;pages=[cover];sp=0;busy=false;
+ const my=++token;pages=[cover];sp=0;busy=false;
  $('fkName').textContent=title;$('fkLeaf').style.display='none';st('বইয়ের পাতা আনা হচ্ছে…');
  root.hidden=false;overflow=document.body.style.overflow;document.body.style.overflow='hidden';
  try{history.pushState({flip:k},'')}catch(e){}
  size();draw();
- try{const d=await getPdf();if(my!==token)return;pdf=d;pages=[cover,...Array(d.numPages)];draw();st('পাতা ওল্টাতে পাতায় চাপ দিন বা আঙুল দিয়ে টানুন');await renderPages(my)}
- catch(e){console.error(e);if(my===token)st('বইয়ের পাতা লোড করা যায়নি। ইন্টারনেট চেক করুন, অথবা "বড় লেখায় পড়ুন" চাপুন।')}
+ const file=BOOKS[k].replace('.pdf','-pages.js');
+ try{await script(file);const list=window.BOOKPAGES&&BOOKPAGES[k];if(!list)throw new Error('data');if(my!==token)return;
+  pages=[cover,...list];draw();st('পাতা ওল্টাতে পাতায় চাপ দিন বা আঙুল দিয়ে টানুন')}
+ catch(e){console.error(e);if(my===token)st('বইয়ের পাতার ফাইল পাওয়া যায়নি: '+file+' (GitHub-এ আপলোড করুন)')}
 }
-function hide(){if(root.hidden)return;token++;root.hidden=true;document.body.style.overflow=overflow;pages=[];pdf=null}
+function hide(){if(root.hidden)return;token++;root.hidden=true;document.body.style.overflow=overflow;pages=[]}
 const close=()=>{if(history.state&&history.state.flip)history.back();else hide()};
 /* ডাউনলোড: কভার + মূল PDF (A5), লেখা ঝাপসা হয় না */
 async function download(btn){
